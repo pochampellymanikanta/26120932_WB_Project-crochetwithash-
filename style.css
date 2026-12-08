@@ -1,0 +1,348 @@
+:root{--cream:#F4F0EB;--rose:#D5B0B0;--wine:#3B3B5E;--ink:#1A1D46}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Quicksand,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2{font-family:"Great Vibes",cursive;font-weight:400;color:var(--wine);margin:0 0 12px;line-height:1.2}
+h1{font-size:clamp(3rem,12vw,6.5rem)}
+h2{font-size:2.8rem}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:12px;background:var(--wine)}
+nav a{color:var(--cream);text-decoration:none}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:radial-gradient(circle,var(--rose),var(--cream) 70%)}
+.thread{width:min(400px,90%);fill:none;stroke:var(--wine);stroke-width:3;stroke-linecap:round}
+.thread path{stroke-dasharray:1;animation:draw 3s ease forwards}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.quote{max-width:560px;font-size:1.2rem}
+section{max-width:900px;margin:auto;padding:56px 16px;text-align:center;scroll-margin-top:50px}
+.about{max-width:1100px}
+.about-layout{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr);gap:clamp(28px,6vw,72px);align-items:center;text-align:left}
+.founder-photo{width:100%;aspect-ratio:4/5;display:grid;place-items:center;margin:0;padding:24px;border:2px dashed var(--wine);border-radius:20px;background:var(--rose);color:var(--ink);text-align:center;font-weight:600}
+.about-copy{margin:0 auto;text-align:left}
+.about-copy h2{text-align:left}
+.about-copy p{margin:0 0 16px}
+.about-copy .about-signoff{text-align:left;font-weight:600;margin:24px 0 0;color:var(--wine)}
+@media (max-width:700px){.about-layout{grid-template-columns:1fr}.founder-photo{max-width:360px;aspect-ratio:4/3;margin:0 auto}.about-copy h2{text-align:center}}
+.js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.js .reveal.show{opacity:1;transform:none}
+.btn,.filters button{display:inline-block;font:inherit;padding:12px 24px;border-radius:30px;border:2px solid var(--wine);background:var(--wine);color:var(--cream);cursor:pointer;text-decoration:none}
+.filters button{margin:4px;padding:6px 16px;background:none;color:var(--wine)}
+.filters button[aria-pressed="true"]{background:var(--wine);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--cream);padding:12px;border-radius:16px;border:2px dashed var(--rose);transition:transform .25s}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.card[hidden]{display:none}
+.photo{height:170px;display:grid;place-items:center;background:var(--rose);border-radius:10px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.studio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:center}
+#square{width:100%;max-width:320px;margin:auto}
+#square rect{transition:fill .4s}
+fieldset{border:0;padding:0;margin:0 0 10px}
+.swatches button{width:40px;height:40px;margin:4px;border-radius:50%;border:3px solid var(--cream);box-shadow:0 0 0 1px var(--wine);cursor:pointer}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+input,textarea{background:var(--cream);color:var(--ink);width:100%;margin:6px 0;padding:12px;font:inherit;border:1px solid var(--rose);border-radius:10px}
+details{background:var(--cream);border-radius:10px;padding:12px 16px;margin:8px 0;text-align:left}
+summary{cursor:pointer;font-weight:600}
+.site-footer{text-align:left;padding:40px 24px 20px;background:var(--ink)}
+.footer-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.footer-logo{font-family:"Great Vibes",cursive;font-size:2rem;color:var(--cream);text-decoration:none}
+.footer-brand p{margin:4px 0;color:var(--cream)}
+.footer-group h2{font:600 .9rem Quicksand,system-ui,sans-serif;color:var(--rose);margin:8px 0 12px}
+.site-footer .footer-links{position:static;z-index:auto;display:grid;justify-content:start;gap:6px;padding:0;background:none}
+.site-footer .footer-links a{color:var(--cream);text-decoration:none}
+.site-footer .footer-links a:hover,.site-footer .footer-links a:focus-visible{color:var(--rose);text-decoration:underline}
+.footer-bottom{max-width:1000px;margin:32px auto 0;padding-top:14px;border-top:1px solid var(--wine);color:var(--cream);font-size:.9rem}
+@media (max-width:600px){.footer-inner{grid-template-columns:1fr 1fr;gap:24px}.footer-brand{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thread path{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== Living opening screen ===== */
+header{position:relative;overflow:hidden}
+header>:not(.deco):not(.loose):not(.floaty){position:relative;z-index:1}
+.letter{display:inline-block;animation:form .8s cubic-bezier(.2,1.4,.4,1) both}
+.word{display:inline-block;white-space:nowrap}
+@keyframes form{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.3)}to{opacity:1;transform:none}}
+header .thread path{animation:draw 1.5s ease 1.4s both}
+header .quote{animation:rise .9s ease 1.8s both}
+header .btn{animation:rise .8s ease 2.3s both,pulse 2.5s ease-in-out 3.5s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.deco{position:absolute;pointer-events:none;width:var(--w);translate:0 var(--shift,0px)}
+.deco svg{display:block;width:100%;overflow:visible;animation:pop .9s cubic-bezier(.2,1.5,.4,1) var(--d) both,bob 4s ease-in-out calc(var(--d) + 1s) infinite alternate}
+@keyframes pop{from{opacity:0;scale:0}to{opacity:1;scale:1}}
+@keyframes bob{from{transform:translateY(-8px) rotate(-7deg)}to{transform:translateY(8px) rotate(7deg)}}
+.loose{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .loose{z-index:0}
+.loose path{fill:none;stroke-linecap:round}
+.loose .base{stroke:#1A1D46;stroke-width:7}
+.loose .body{stroke:#3B3B5E;stroke-width:5}
+.loose .twist{stroke:#D5B0B0;stroke-width:3;stroke-dasharray:1 5}
+@media (max-width:700px){.deco{width:calc(var(--w) * .55)}}
+@media (prefers-reduced-motion:reduce){.letter,.deco svg,header .thread path,header .quote,header .btn{animation:none}}
+@media (max-width:700px){.deco:nth-of-type(3){top:86%!important}.deco:nth-of-type(5){top:86%!important}.deco:nth-of-type(4){top:14%!important;left:42%!important}.deco:nth-of-type(6){top:18%!important}}
+
+/* ===== Dark, textured opening ===== */
+body>nav{background:#7d3c52}
+header{background:radial-gradient(circle at 50% 45%,#7d3c52,#4b1830 70%)}
+header h1{color:#ffd700;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+header .quote{color:#ffd700}
+header .thread{stroke:#D5B0B0}
+header .btn{background:#4b1830;border-color:#ffd700;color:#ffd700;font-weight:600}
+.deco svg{filter:drop-shadow(6px 10px 8px rgba(26,29,70,.45))}
+
+/* ===== Calligraphy that writes and styles itself ===== */
+header h1{font-family:"Great Vibes","Segoe Script","Snell Roundhand",cursive;padding:.1em .25em;-webkit-text-stroke:0 currentColor;
+  animation:write 2.2s ease-in-out .3s both,stroke 3.5s ease-in-out 2.5s infinite alternate}
+@keyframes write{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% 0 -30% 0)}}
+header .thread path{animation-delay:2s}
+header .quote{animation-delay:2.4s}
+.floaty{position:absolute;bottom:-50px;z-index:0;opacity:.6;pointer-events:none;animation:float linear infinite}
+.floaty svg{display:block;width:100%}
+@keyframes float{to{transform:translateY(-110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){header h1{animation:none}.floaty{display:none}}
+
+/* ===== Name floats gently ===== */
+header h1{animation:write 2.2s ease-in-out .3s both,floatName 3s ease-in-out 2.5s infinite alternate}
+@keyframes floatName{to{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){header h1{animation:none}}
+
+/* ===== Most popular designs: five spots ===== */
+.favs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:20px}
+.fav{width:260px;max-width:100%;padding:12px;background:var(--cream);border:2px dashed var(--rose);border-radius:16px;transition:transform .25s}
+.fav:hover{transform:translateY(-8px)}
+
+/* ===== Smooth blend into the next section ===== */
+header{min-height:max(85vh,620px);padding-bottom:90px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 150px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 150px),transparent)}
+.deco:nth-of-type(3),.deco:nth-of-type(5){top:auto!important;bottom:140px}
+
+/* ===== My order list ===== */
+.tray{position:fixed;right:12px;bottom:12px;z-index:5;width:min(300px,calc(100% - 24px));max-height:50vh;overflow:auto;padding:14px;background:#1A1D46;color:#F4F0EB;border:1px solid #D5B0B0;border-radius:16px;box-shadow:0 8px 30px rgba(26,29,70,.4)}
+.tray[hidden]{display:none}
+.tray div{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tray span{flex:1}
+.tray div button{width:30px;height:30px;border-radius:50%;border:1px solid #D5B0B0;background:none;color:#F4F0EB;cursor:pointer}
+.tray .btn{width:100%}
+.picked{outline:3px solid #3B3B5E}
+body{padding-bottom:env(safe-area-inset-bottom)}
+footer{padding-bottom:24px}
+
+/* ===== Reference photos ===== */
+.upload{display:block;margin:8px 0;text-align:left}
+#previews{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#previews img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+#note{color:#3B3B5E;font-size:.9rem}
+
+/* ===== Idea generator ===== */
+.studio{grid-template-columns:1fr;max-width:520px;margin:20px auto 0}
+.ideas{padding:20px;background:var(--cream);border:2px dashed var(--rose);border-radius:16px}
+.ideas h3{margin:0}
+#idea{font-size:1.2rem;min-height:2em}
+.ideas .btn{margin:4px}
+.ideas .btn[hidden]{display:none}
+#ideaPhoto{display:block;width:220px;height:220px;max-width:100%;object-fit:cover;margin:12px auto 0;border-radius:12px}
+#ideaPhoto[hidden]{display:none}
+
+/* ===== How it's made ===== */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:38px;border-top:3px dashed var(--rose)}
+.steps li{position:relative}
+.art{width:80px;height:80px;margin:auto;padding:10px;border-radius:50%;background:var(--cream);border:2px solid var(--rose);transition:transform .3s}
+.steps li:hover .art{transform:rotate(12deg) scale(1.1)}
+.steps h3{font-size:1rem;margin:12px 0 4px}
+@media (max-width:700px){.steps{grid-template-columns:1fr}.steps::before{display:none}}
+/* ===== HERO REDESIGN: burgundy + gold (colour only, no content/motion changes) ===== */
+:root{
+  --hero-deep:#2a0a18;      /* darkest wine: depth, outlines, shadows */
+  --hero-bg:#4b1830;        /* burgundy field */
+  --hero-glow:#6b2745;      /* lifted centre behind the title */
+  --hero-gold:#ffd76a;      /* primary gold: title, CTA */
+  --hero-gold-deep:#b8862b; /* antique gold: yarn bodies, hook */
+  --hero-gold-pale:#f6e3b4; /* pale gold: highlights, cream stitches */
+  --hero-blush:#e9b7bd;     /* dusty pink: secondary stitches */
+}
+
+/* Background: lighter centre, darker edges so the title and graphics pop */
+header{
+  background:radial-gradient(ellipse at 50% 45%,var(--hero-glow) 0%,var(--hero-bg) 45%,var(--hero-deep) 100%);
+}
+
+/* Text hierarchy: title brightest, quote softer */
+header h1{color:var(--hero-gold);text-shadow:0 3px 0 var(--hero-deep),0 8px 22px rgba(20,4,12,.55)}
+header .quote{color:var(--hero-gold-pale)}
+header .thread{stroke:var(--hero-gold)}
+
+/* CTA: filled gold with burgundy text = the strongest contrast on the screen */
+header .btn{background:var(--hero-gold);border-color:var(--hero-gold);color:var(--hero-deep);font-weight:700}
+header .btn:hover,header .btn:focus-visible{background:var(--hero-gold-pale);border-color:var(--hero-gold-pale);outline:none}
+
+/* Graphics: remap the old navy/cream palette to the hero palette */
+header svg [fill="#1A1D46" i]{fill:var(--hero-deep)}
+header svg [fill="#3B3B5E" i]{fill:var(--hero-gold-deep)}
+
+header svg [stroke="#1A1D46" i]{stroke:var(--hero-deep)}
+header svg [stroke="#3B3B5E" i]{stroke:var(--hero-gold-deep)}
+header svg [stroke="#D5B0B0" i]{stroke:var(--hero-blush)}
+header svg [stroke="#F4F0EB" i]{stroke:var(--hero-gold-pale)}
+header svg [stroke="rgba(26,29,70,.55)"]{stroke:rgba(20,4,12,.6)}
+header svg [stroke="rgba(244,240,235,.5)"]{stroke:rgba(255,230,160,.55)}
+
+/* Gradients (yarn ball shading, crochet hook metal) */
+header svg stop[stop-color="#1A1D46" i]{stop-color:var(--hero-deep)}
+header svg stop[stop-color="#3B3B5E" i]{stop-color:var(--hero-gold-deep)}
+header svg stop[stop-color="#F4F0EB" i]{stop-color:var(--hero-gold-pale)}
+
+/* Loose swaying threads: dark outline, gold body, pale twist */
+header .loose .base{stroke:var(--hero-deep)}
+header .loose .body{stroke:var(--hero-gold-deep)}
+header .loose .twist{stroke:var(--hero-gold-pale)}
+
+/* Shadows tinted to the background instead of navy */
+.deco svg{filter:drop-shadow(6px 10px 8px rgba(20,4,12,.55))}
+.floaty{opacity:.55}
+/* ===== NATURAL METALLIC GOLD (paste after the previous hero block) ===== */
+:root{
+  --hero-gold:#D4AF37;       /* classic natural gold */
+  --hero-gold-deep:#9C7A22;  /* shadowed gold: yarn bodies, hook */
+  --hero-gold-pale:#F3E2A9;  /* champagne highlight */
+  --hero-blush:#D9A9A6;      /* softer rose so it doesn't fight the gold */
+  --gold-shine:linear-gradient(105deg,#8A6A1F 0%,#C9A227 18%,#F7E7A8 34%,#D4AF37 50%,#A67C1E 68%,#E8CB73 84%,#8A6A1F 100%);
+}
+
+/* Title: gold foil with light and dark bands, same animation as before */
+header h1{
+  background:var(--gold-shine);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(0 2px 0 #2a0a18) drop-shadow(0 6px 14px rgba(20,4,12,.55));
+}
+
+/* Quote: soft champagne gold so the title stays the brightest */
+header .quote{color:#E9D08A}
+header .thread{stroke:#D4AF37}
+
+/* Button: gold foil with burgundy text */
+header .btn{
+  background:var(--gold-shine);
+  border-color:#F3E2A9;
+  color:#2a0a18;
+  box-shadow:inset 0 1px 0 rgba(255,246,206,.8),0 4px 14px rgba(20,4,12,.45);
+}
+header .btn:hover,header .btn:focus-visible{
+  background:linear-gradient(105deg,#A67C1E 0%,#E3C45A 30%,#FFF1BE 50%,#E3C45A 70%,#A67C1E 100%);
+  border-color:#FFF1BE;
+}
+/* ===== CROCHIKA-STYLE PALETTE: plum-black + hot pink (colour only) ===== */
+:root{
+  --bg:#140a10;        /* page background */
+  --bg-deep:#0d0508;   /* footer, deepest areas */
+  --panel:#1b0b13;     /* cards, FAQ, idea box */
+  --panel-2:#2a0f1c;   /* photo placeholders, inputs */
+  --tile:#3a0f22;      /* icon tiles, badges */
+  --line:rgba(255,45,90,.22);
+  --pink:#ff2d5a;      /* buttons */
+  --coral:#ff5c7a;     /* titles, prices, links */
+  --blush:#ffc2cc;     /* highlights */
+  --text:#f6e9ec;
+  --muted:#cdb8bf;
+  --faint:#9d8a92;
+}
+
+::selection{background:var(--pink);color:#fff}
+
+/* Page */
+body{
+  background:
+    radial-gradient(ellipse at 85% 30%,rgba(90,20,60,.35),transparent 55%),
+    radial-gradient(ellipse at 10% 70%,rgba(75,24,48,.35),transparent 55%),
+    var(--bg);
+  color:var(--text);
+}
+h2{color:#fff}
+section p{color:var(--muted)}
+h3{color:#fff}
+
+/* Nav */
+body>nav{background:#1a0a12;border-bottom:1px solid var(--line)}
+nav a{color:var(--text);transition:color .2s}
+nav a:hover,nav a:focus-visible{color:var(--coral)}
+
+/* Hero */
+header{background:radial-gradient(ellipse at 50% 42%,#3a0f26 0%,#22091a 45%,#120709 100%)}
+header h1{
+  background:linear-gradient(180deg,#ffc2cc 0%,#ff5c7a 50%,#ff2d5a 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 6px 18px rgba(255,45,90,.25));
+}
+header .quote{color:var(--muted)}
+header .thread{stroke:var(--coral)}
+
+/* Buttons */
+.btn,header .btn{
+  background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600;
+  box-shadow:0 6px 22px rgba(255,45,90,.4);
+}
+.btn:hover,.btn:focus-visible,header .btn:hover,header .btn:focus-visible{
+  background:#ff4d73;border-color:#ff4d73;color:#fff;outline:none;
+}
+.filters button{background:var(--panel);border-color:var(--line);color:var(--blush);box-shadow:none}
+.filters button:hover{border-color:var(--coral)}
+.filters button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+
+/* Graphics: remap navy/cream palette to pink yarn (hero + How it's made) */
+:is(header,.steps) svg [fill="#1A1D46"]
+/* ===== ROUND 4: footer, FAQ, about, design yours, cards, buttons ===== */
+
+/* Most popular + Collection: cream cards with black text */
+.card,.fav{background:#f4ece8;border:2px dashed #e39aa9}
+.card h3,.fav h3,.card p,.fav p{color:#1a1215}
+.card p,.fav p{font-weight:600}
+.photo{background:#e7c3c9;color:#2a1a20}
+
+/* Footer: same palette as the page */
+.site-footer{background:#140a10;border-top:1px solid rgba(255,45,90,.22)}
+.footer-logo{color:#ff5c7a}
+.footer-brand p{color:#cdb8bf}
+.footer-group h2{color:#ff5c7a}
+.site-footer .footer-links a{color:#f6e9ec}
+.site-footer .footer-links a:hover,.site-footer .footer-links a:focus-visible{color:#ff5c7a}
+.footer-bottom{border-top-color:rgba(255,45,90,.22);color:#9d8a92}
+
+/* FAQ: cream panels with dark text, matching the cards */
+details{background:#f4ece8;border:1px solid #e39aa9}
+details[open]{border-color:#ff5c7a}
+summary{color:#1a1215}
+details p{color:#3a2a30}
+
+/* About: sign-off in white */
+.about-copy .about-signoff{color:#fff}
+
+/* Design yours: grey text */
+#studio p,#studio legend,.upload,#idea,.ideas h3{color:#b3a4ab}
+#note{color:#b3a4ab}
+
+/* Softer
+/* ===== ROUND 5: reduce button glow ===== */
+header .btn,
+header a.btn{
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+header .btn:hover,
+header .btn:focus-visible{
+  box-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+
+#form .btn,
+#studio .btn{
+  box-shadow:0 2px 6px rgba(0,0,0,.3);
+}
+#form .btn:hover,
+#form .btn:focus-visible{
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+/* ===== ROUND 6: idea box text to black ===== */
+.ideas h3,
+#idea,
+#studio .ideas p{
+  color:#000;
+}

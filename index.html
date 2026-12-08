@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crochet with Ash</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="#home">Home</a><a href="#loved">Most popular</a><a href="#collection">Collection</a><a href="#studio">Design yours</a><a href="#about">About us</a><a href="#faq">FAQ</a></nav>
+
+<header id="home">
+  <h1>Crochet with Ash</h1>
+  <svg class="thread" viewBox="0 0 400 40" aria-hidden="true"><path pathLength="1" d="M5 25 C60 0 100 45 160 20 S240 0 250 22 S215 38 232 12 S320 5 395 22"/></svg>
+  <p class="quote">"The right crochet piece doesn't just complete an outfit. It starts a conversation."</p>
+  <a class="btn" href="#studio">Order your crochet</a>
+</header>
+
+<section id="loved" class="reveal">
+  <h2>Most popular designs</h2>
+  <div class="favs">
+    <article class="fav"><div class="photo">Dinosaur: test, photo coming</div><h3>Dinosaur (test)</h3><p>₹250</p></article>
+    <article class="fav"><div class="photo">Flower Bouquet: test, photo coming</div><h3>Flower Bouquet (test)</h3><p>₹350</p></article>
+    <article class="fav"><div class="photo">Heart Keychain: test, photo coming</div><h3>Heart Keychain (test)</h3><p>₹100</p></article>
+    <article class="fav"><div class="photo">Bunny: test, photo coming</div><h3>Bunny (test)</h3><p>₹300</p></article>
+    <article class="fav"><div class="photo">Tote Bag: test, photo coming</div><h3>Tote Bag (test)</h3><p>₹500</p></article>
+  </div>
+</section>
+
+<section id="collection" class="reveal">
+  <h2>Collection</h2>
+  <div class="filters">
+    <button data-filter="all" aria-pressed="true">All</button>
+    <button data-filter="wear" aria-pressed="false">Wearables</button>
+    <button data-filter="gift" aria-pressed="false">Gifts</button>
+  </div>
+  <div class="grid">
+    <article class="card" data-type="wear"><div class="photo">[Photo]</div><h3>[Wearable 1]</h3><p>₹[price]</p></article>
+    <article class="card" data-type="wear"><div class="photo">[Photo]</div><h3>[Wearable 2]</h3><p>₹[price]</p></article>
+    <article class="card" data-type="gift"><div class="photo">[Photo]</div><h3>[Gift 1]</h3><p>₹[price]</p></article>
+    <article class="card" data-type="gift"><div class="photo">[Photo]</div><h3>[Gift 2]</h3><p>₹[price]</p></article>
+  </div>
+</section>
+
+<section id="studio" class="reveal">
+  <h2>Design yours</h2>
+  <p>Pick two yarn colours and watch your granny square change.</p>
+  <div class="studio">
+    <svg id="square" viewBox="0 0 200 200" role="img" aria-label="Preview of your colours"></svg>
+    <form id="form">
+      <fieldset><legend>Main yarn: <b id="mainName"></b></legend><div class="swatches" data-for="main"></div></fieldset>
+      <fieldset><legend>Accent yarn: <b id="accentName"></b></legend><div class="swatches" data-for="accent"></div></fieldset>
+      <input id="name" placeholder="Your name" aria-label="Your name" required>
+      <textarea id="item" rows="3" placeholder="What should Ash make? Item, size..." aria-label="Your request" required></textarea>
+      <button class="btn">Order on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="about" class="reveal about">
+  <div class="about-layout">
+    <div class="founder-photo" role="img" aria-label="Placeholder for the founder's photo">
+      <span>Founder's photo<br>coming soon</span>
+    </div>
+    <div class="about-copy">
+      <h2>About us</h2>
+      <p>Behind every bouquet, plushie, and tiny crochet creation is a simple idea: handmade gifts should feel personal.</p>
+      <p>At Crochet with Ash, every piece is carefully crocheted stitch by stitch, turning soft yarn into keepsakes that last far longer than ordinary gifts. Whether it's a flower bouquet that never wilts, a custom plushie inspired by your favorite character, or a completely unique idea of your own, each creation is made with patience, creativity, and attention to detail.</p>
+      <p>This isn't a factory. Every order starts with a conversation. Share your idea, inspiration photo, or even just a rough description, and together we'll bring it to life in yarn.</p>
+      <p class="about-signoff">Because the best gifts aren't just bought.<br>They're made with love. </p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="reveal">
+  <h2>Questions</h2>
+  <details><summary>How do I order?</summary><p>Send your request here, then confirm the design and price on WhatsApp.</p></details>
+  <details><summary>How long does it take?</summary><p>[Number of days]</p></details>
+  <details><summary>How do I pay?</summary><p>By transfer. [Advance and cancellation rules]</p></details>
+  <details><summary>Where do I collect it?</summary><p>Collect it at your respective delivery location..</p></details>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#home">Crochet with Ash</a>
+      <p>Handmade crochet, made with love.</p>
+    </div>
+    <div class="footer-group">
+      <h2>Explore</h2>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#loved">Most popular</a>
+        <a href="#how">How it's made</a>
+        <a href="#collection">Collection</a>
+        <a href="#studio">Design yours</a>
+        <a href="#about">About us</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="footer-group">
+      <h2>Find us</h2>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="https://www.instagram.com/your-handle/">Instagram</a>
+      </nav>
+    </div>
+  </div>
+  <p class="footer-bottom">Crochet with Ash · 2026</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
