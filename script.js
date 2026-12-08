@@ -1,6 +1,7 @@
-const PHONE = "919985221966"; // TEST number (yours). Change to Ash's before submitting
+const PHONE = "917330734404";
 
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const compactViewport = matchMedia("(max-width: 700px)");
 
 // Sections fade in as you scroll
 document.documentElement.classList.add("js");
@@ -8,21 +9,33 @@ const watcher = new IntersectionObserver(entries =>
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); }));
 document.querySelectorAll(".reveal").forEach(s => watcher.observe(s));
 
-// Collection filter
-const filters = document.querySelectorAll(".filters button");
-filters.forEach(button => button.addEventListener("click", () => {
-  filters.forEach(b => b.setAttribute("aria-pressed", b === button));
-  document.querySelectorAll(".card").forEach(card => {
-    card.hidden = button.dataset.filter !== "all" && card.dataset.type !== button.dataset.filter;
+// Open product photos in an accessible dialog
+const photoViewer = document.getElementById("photoViewer");
+const enlargedPhoto = photoViewer.querySelector("img");
+document.querySelectorAll(".fav .photo img, .card .photo img").forEach(image => {
+  image.tabIndex = 0;
+  image.setAttribute("role", "button");
+  image.setAttribute("aria-label", "Open larger photo: " + image.alt);
+  const openViewer = () => {
+    enlargedPhoto.src = image.src;
+    enlargedPhoto.alt = image.alt;
+    photoViewer.showModal();
+  };
+  image.addEventListener("click", openViewer);
+  image.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openViewer();
+    }
   });
-}));
+});
+photoViewer.querySelector(".photo-viewer-close").addEventListener("click", () => photoViewer.close());
+photoViewer.addEventListener("click", event => {
+  if (event.target === photoViewer) photoViewer.close();
+});
 
 // ===== Design yours, with an idea generator =====
 const form = document.getElementById("form");
-document.getElementById("square").remove();
-form.querySelectorAll("fieldset").forEach(f => f.remove());
-document.querySelector("#studio > p").textContent = "Tell Ash what you have in mind. A reference photo helps.";
-document.getElementById("item").placeholder = "What should Ash make? Item, size, colours...";
 
 // Edit this list to match what Ash can really make
 const ideas = [
@@ -69,7 +82,7 @@ spin.addEventListener("click", () => {
     const others = ideas.filter(i => i !== current);
     current = others[Math.floor(Math.random() * others.length)];
     idea.textContent = "How about " + current + "?";
-    if (++turns === (calm ? 1 : 10)) {
+    if (++turns === (reducedMotion ? 1 : 10)) {
       clearInterval(timer);
       showPhoto();
       spin.disabled = false;
@@ -172,22 +185,21 @@ for (let y = 14; y < 92; y += 8)
   for (let x = 6; x < 96; x += 9) knit += yarn(`M${x} ${y} l4 6 l4 -6`, "#D5B0B0", 3.4);
 const heart = piece(`<defs><clipPath id="love"><path d="M50 92C-18 48 14-2 50 28C86-2 118 48 50 92Z"/></clipPath></defs><g clip-path="url(#love)"><rect width="100" height="100" fill="#1A1D46"/>${knit}</g>`);
 
-// [design, left %, top %, size px, delay s, scroll speed]
-const decos = [
-  [flower(8), 4, 6, 150, 0.3, 0.35],
-  [flower(6), 84, 12, 80, 0.6, -0.2],
-  [granny, 3, 78, 130, 0.9, -0.15],
-  [hook, 82, 38, 140, 1.2, 0.25],
-  [ball, 76, 80, 140, 1.5, -0.3],
-  [heart, 20, 40, 55, 1.8, 0.5]
-].map(([art, left, top, size, delay, speed]) => {
+// [design, left %, top %, size px, delay s]
+[
+  [flower(8), 4, 6, 150, 0.3],
+  [flower(6), 84, 12, 80, 0.6],
+  [granny, 3, 78, 130, 0.9],
+  [hook, 82, 38, 140, 1.2],
+  [ball, 76, 80, 140, 1.5],
+  [heart, 20, 40, 55, 1.8]
+].forEach(([art, left, top, size, delay]) => {
   const d = document.createElement("div");
   d.className = "deco";
   d.setAttribute("aria-hidden", "true");
   d.innerHTML = art;
   d.style.cssText = `left:${left}%;top:${top}%;--w:${size}px;--d:${delay}s`;
   hero.appendChild(d);
-  return { d, speed };
 });
 
 // ===== Loose threads that sway when you scroll =====
@@ -197,10 +209,11 @@ hero.insertAdjacentHTML("afterbegin", `<svg class="loose" viewBox="0 0 100 100" 
 // Threads swirl on their own. A wave travels down each one;
 // the top end stays still and the swing grows towards the loose end.
 function strand(points, time, phase) {
+  const swayScale = compactViewport.matches ? 0.35 : 1;
   const p = points.map(([x, y], i) => {
     const loose = i / (points.length - 1);
-    return [x + Math.sin(time * 1.3 - i * .9 + phase) * 6 * loose,
-            y + Math.cos(time * .9 - i * .7 + phase) * 2.5 * loose];
+    return [x + Math.sin(time * 1.3 - i * .9 + phase) * 6 * loose * swayScale,
+            y + Math.cos(time * .9 - i * .7 + phase) * 2.5 * loose * swayScale];
   });
   // smooth curve through the points
   let d = `M${p[0]}`;
@@ -219,7 +232,7 @@ function swirl(ms) {
     const d = strand(points, ms / 1000, n * 2);
     hero.querySelectorAll(".t" + n).forEach(p => p.setAttribute("d", d));
   });
-  if (!calm) requestAnimationFrame(swirl);
+  if (!reducedMotion) requestAnimationFrame(swirl);
 }
 swirl(0);
 
